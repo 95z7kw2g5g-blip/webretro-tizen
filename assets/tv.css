@@ -1,0 +1,240 @@
+/* WebRetro TV / TizenBrew overrides.
+   Loaded after assets/base.css and assets/jswindow.css.
+   Everything is scoped to html.tv-mode, which assets/tv.js adds.
+   Add ?notv to the URL to disable the TV layer for desktop testing. */
+
+html.tv-mode {
+  font-size: 20px;
+}
+
+html.tv-mode body {
+  overflow-x: hidden;
+}
+
+/* Overscan-safe area for TVs that crop the edges. */
+html.tv-mode #mainarea {
+  box-sizing: border-box;
+  padding: 28px 48px 72px 48px;
+  min-height: 100vh;
+}
+
+/* Big, unmistakable remote focus. */
+html.tv-mode a:focus,
+html.tv-mode button:focus,
+html.tv-mode input:focus,
+html.tv-mode select:focus,
+html.tv-mode textarea:focus,
+html.tv-mode [tabindex="0"]:focus,
+html.tv-mode .tv-focused {
+  outline: 4px solid #ffd60a !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 214, 10, 0.55) !important;
+  position: relative;
+  z-index: 50;
+}
+
+html.tv-mode .corelistul a:focus,
+html.tv-mode .uploadbutton:focus,
+html.tv-mode #startbutton:focus {
+  transform: scale(1.03);
+}
+
+/* Core selection: large rows, scrollable with the remote. */
+html.tv-mode #coreselectarea {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html.tv-mode .corelistul {
+  list-style: none;
+  max-height: 62vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 16px;
+  margin: 0;
+  scrollbar-width: none;
+}
+
+html.tv-mode .corelistul::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html.tv-mode .corelistul li {
+  margin: 6px 0;
+}
+
+html.tv-mode .corelistul a {
+  display: block;
+  padding: 15px 20px;
+  font-size: 25px;
+  line-height: 1.25;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+html.tv-mode .coreorderrow {
+  font-size: 22px;
+  margin: 14px 0;
+}
+
+html.tv-mode #coreorder {
+  font-size: 22px;
+  padding: 10px 14px;
+  min-height: 52px;
+}
+
+/* ROM upload screen. */
+html.tv-mode #uploadarea {
+  text-align: center;
+  padding-top: 4vh;
+}
+
+html.tv-mode #uploadarea h2 {
+  font-size: 40px;
+}
+
+html.tv-mode #upload,
+html.tv-mode .uploadbutton {
+  font-size: 27px;
+  padding: 18px 34px;
+  min-height: 68px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+html.tv-mode .uploadimage {
+  width: 92px;
+  height: 92px;
+  padding: 14px;
+  margin: 22px 16px 0 16px;
+  border-radius: 16px;
+  vertical-align: middle;
+}
+
+html.tv-mode #startbutton {
+  font-size: 32px;
+  padding: 20px 64px;
+  min-height: 80px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+/* Menubar: hover menus do not work with a remote, so open on focus. */
+html.tv-mode #menubar {
+  font-size: 23px;
+}
+
+html.tv-mode #menu > li {
+  padding: 14px 18px;
+  cursor: pointer;
+}
+
+html.tv-mode #menu li:focus-within > ul,
+html.tv-mode #menu li.tv-open > ul {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html.tv-mode #menu ul li {
+  padding: 13px 18px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+html.tv-mode #menu ul a {
+  display: block;
+  padding: 4px 2px;
+}
+
+html.tv-mode #menu .disabled {
+  opacity: 0.45;
+}
+
+html.tv-mode #menu input[type="checkbox"],
+html.tv-mode #menu input[type="radio"] {
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+/* Managers / modals (keybinds, saves, states, screenshots). */
+html.tv-mode #managers {
+  font-size: 22px;
+  max-width: 92vw;
+  max-height: 88vh;
+  overflow: auto;
+}
+
+html.tv-mode #managerclose {
+  display: inline-block;
+  font-size: 34px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+html.tv-mode #managers input[type="button"],
+html.tv-mode #managers button {
+  font-size: 23px;
+  padding: 14px 26px;
+  min-height: 58px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+html.tv-mode .managertable td {
+  padding: 13px 16px;
+  font-size: 22px;
+}
+
+/* Game canvas: fit the TV, keep pixels sharp. */
+html.tv-mode #canvas {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+}
+
+html.tv-mode.tv-game #mainarea {
+  padding: 8px;
+}
+
+html.tv-mode.tv-game #tv-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Remote hint bar injected by tv.js. */
+#tv-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 9999;
+  max-width: 94vw;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+#tv-hint .tv-key-yellow { color: #ffd60a; font-weight: bold; }
+#tv-hint .tv-key-green { color: #51cf66; font-weight: bold; }
+#tv-hint .tv-key-blue { color: #4dabf7; font-weight: bold; }
+#tv-hint .tv-key-red { color: #ff6b6b; font-weight: bold; }
+
+@media (max-width: 1280px) {
+  html.tv-mode #mainarea { padding: 20px 28px 64px 28px; }
+  html.tv-mode .corelistul a { font-size: 22px; padding: 12px 16px; }
+  #tv-hint { font-size: 17px; white-space: normal; }
+}
