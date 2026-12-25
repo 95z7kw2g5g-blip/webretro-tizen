@@ -1,12 +1,30 @@
 {
-  "name": "webretro-tizenbrew",
+  "name": "webretro-tizen",
   "version": "1.0.0",
+  "description": "RetroArch for TizenBrew. (WebRetro)",
   "packageType": "app",
-  "appName": "webretro",
+  "appName": "WebRetro",
   "appPath": "index.html",
   "keys": [
     "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
     "MediaRewind",
-    "MediaFastForward"
-  ]
+    "MediaFastForward",
+    "ColorF0Red",
+    "ColorF1Green",
+    "ColorF2Yellow",
+    "ColorF3Blue",
+    "ChannelUp",
+    "ChannelDown",
+    "Info",
+    "Menu",
+    "Tools"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/95z7kw2g5g-blip/webretro-tizen"
+  }
 }

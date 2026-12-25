@@ -1,0 +1,14 @@
+Manual index.html changes (only needed if you do not run apply_tv_patch.py)
+
+1. In <head>, after the jswindow.css line:
+       <link rel="stylesheet" href="assets/jswindow.css">
+   add:
+       <link rel="stylesheet" href="assets/tv.css?v=tv1">
+
+2. Near the end of <body>, after the base.js line:
+       <script type="text/javascript" src="assets/base.js?v=6.5"></script>
+   add:
+       <script type="text/javascript" src="assets/tv.js?v=tv1"></script>
+
+That is the whole HTML change. All TV behaviour lives in
+assets/tv.css and assets/tv.js so upstream webretro updates stay easy to merge.
