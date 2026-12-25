@@ -1,0 +1,12 @@
+{
+  "name": "webretro-tizenbrew",
+  "version": "1.0.0",
+  "packageType": "app",
+  "appName": "webretro",
+  "appPath": "index.html",
+  "keys": [
+    "MediaPlayPause",
+    "MediaRewind",
+    "MediaFastForward"
+  ]
+}
