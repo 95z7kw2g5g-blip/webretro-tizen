@@ -1,0 +1,2 @@
+Official ROMs from Nintendo Games cannot be uploaded due to legal issues, however nobody is stopping you from downloading your own and there is a growing list of roms.
+  #1 - famidash.nes "Famidash" by tfdsoft (source: https://github.com/tfdsoft/famidash/releases)
